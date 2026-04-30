@@ -1,0 +1,338 @@
+{
+  "generated": "2026-04-30T09:38:55",
+  "data_date": "2026-04-30",
+  "regime": "debasement",
+  "phase": "mature",
+  "months_in_regime": 36,
+  "previous_regime": "debasement",
+  "tradingview_action": "NESSUNA AZIONE — regime invariato (DEBASEMENT MATURE)",
+  "scores": {
+    "data": [
+      {
+        "regime": "debasement",
+        "score": 1.256
+      },
+      {
+        "regime": "reflation",
+        "score": 0.962
+      },
+      {
+        "regime": "risk_on",
+        "score": 0.333
+      },
+      {
+        "regime": "stagflation",
+        "score": 0.205
+      },
+      {
+        "regime": "deflation",
+        "score": 0.004
+      }
+    ],
+    "margin": 0.294
+  },
+  "scenarios": [
+    {
+      "name": "→ STAGFLATION",
+      "n": 4,
+      "total": 7,
+      "threshold": 4,
+      "triggered": true,
+      "warning": false,
+      "triggers": [
+        {
+          "name": "Mandatory inflation: CPI>4% OR Breakeven 5Y>2.5%",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "Mandatory contraction: M2<0% OR M2↓+CPI>4 OR PMI<50",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "XLE outperforming SPY (energy strength)",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "Oil/Copper supply shock + inflation attiva",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "JOLTS/U < 1.0 + inflation attiva",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "M2 decelerating + CPI > 4%",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "HY widening + inflation attiva",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        }
+      ]
+    },
+    {
+      "name": "→ DEB. LATE",
+      "n": 0,
+      "total": 6,
+      "threshold": 3,
+      "triggered": false,
+      "warning": false,
+      "triggers": [
+        {
+          "name": "DOW/GOLD percentile 36m < 0.15 (gold molto apprezzato)",
+          "val": null,
+          "thr": 0.15,
+          "direction": "below",
+          "active": false
+        },
+        {
+          "name": "GLD/RY divergence in normalizzazione (≥3 mesi)",
+          "val": 0.0,
+          "thr": 3.0,
+          "direction": "above",
+          "active": false
+        },
+        {
+          "name": "Real Yield 10Y < -0.5% (negativi conclamati)",
+          "val": 1.94,
+          "thr": -0.5,
+          "direction": "below",
+          "active": false
+        },
+        {
+          "name": "Copper/Gold ratio in calo (3m < -3%)",
+          "val": 3.954,
+          "thr": -3.0,
+          "direction": "below",
+          "active": false
+        },
+        {
+          "name": "M2 decelerating + M2 YoY < 4%",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "Breakeven 5Y in calo (-0.15pp in 3m)",
+          "val": 0.05,
+          "thr": -0.15,
+          "direction": "below",
+          "active": false
+        }
+      ]
+    },
+    {
+      "name": "→ REFLATION",
+      "n": 8,
+      "total": 8,
+      "threshold": 5,
+      "triggered": true,
+      "warning": false,
+      "triggers": [
+        {
+          "name": "DBB +8% in 6m (metalli industriali, segnale primario)",
+          "val": 15.264,
+          "thr": 8.0,
+          "direction": "above",
+          "active": true
+        },
+        {
+          "name": "Breakeven 5Y rising",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "Copper/Gold ratio rising (>+2% in 3m)",
+          "val": 3.954,
+          "thr": 2.0,
+          "direction": "above",
+          "active": true
+        },
+        {
+          "name": "CPI accelerating (trend 3m positivo)",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "CPI in fascia 1.5-5.5%",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "M2 YoY > 3.5%",
+          "val": 9.595,
+          "thr": 3.5,
+          "direction": "above",
+          "active": true
+        },
+        {
+          "name": "PMI sopra 50 (espansione)",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "DXY filter: NO dollaro forte (DXY 3m ≤ +3%)",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        }
+      ]
+    },
+    {
+      "name": "→ DEFLATION",
+      "n": 0,
+      "total": 7,
+      "threshold": 5,
+      "triggered": false,
+      "warning": false,
+      "triggers": [
+        {
+          "name": "HARD GATE 1: CPI YoY < 2%",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "HARD GATE 2: stress macro (HY>500bps OR Sahm)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "HYG/IEI ratio falling (credit stress leading)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "Yield Curve invertita (<0%)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "M2 YoY < 0% (M2 contracting)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "VIX > 25 (stress mercato)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "Sahm Rule triggered (>0.5)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        }
+      ]
+    },
+    {
+      "name": "→ RISK-ON",
+      "n": 3,
+      "total": 8,
+      "threshold": 5,
+      "triggered": false,
+      "warning": false,
+      "triggers": [
+        {
+          "name": "M2 YoY > 4% (M2 accelerating)",
+          "val": 9.595,
+          "thr": 4.0,
+          "direction": "above",
+          "active": true
+        },
+        {
+          "name": "Fed Net Liq YoY > +8% (QE expanding)",
+          "val": -6.737,
+          "thr": 8.0,
+          "direction": "above",
+          "active": false
+        },
+        {
+          "name": "HY tightening (spread in calo)",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "Curve steepening",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "PMI strong (espansione confermata)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "VIX low + CPI < 3%",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        },
+        {
+          "name": "CPI < 4% (anti-stagflation gate)",
+          "val": 1.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": true
+        },
+        {
+          "name": "NO Debasement dominante (gld_div_strong off)",
+          "val": 0.0,
+          "thr": 1.0,
+          "direction": "binary",
+          "active": false
+        }
+      ]
+    }
+  ]
+}
