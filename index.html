@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a14">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DREAM">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>DREAM Tracker</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,700;9..144,900&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+:root {
+  --bg:        #0a0a14;
+  --surface:   #11111e;
+  --surface-2: #181828;
+  --border:    #1f1f33;
+  --border-soft: rgba(255,255,255,0.06);
+
+  --gold:      #c9a227;
+  --gold-soft: #e8c347;
+  --reflation: #5fa8ff;
+  --risk-on:   #4ade80;
+  --stagflat:  #f97373;
+  --deflation: #b794f6;
+
+  --red:       #e84560;
+  --green:     #22c55e;
+  --amber:     #f59e0b;
+
+  --text:      #e6e6f0;
+  --text-soft: #b6b6c8;
+  --muted:     #6b6b85;
+  --muted-2:   #4a4a60;
+
+  --serif:     'Fraunces', Georgia, serif;
+  --mono:      'JetBrains Mono', 'IBM Plex Mono', monospace;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Mesh sottile in alto */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 40vh;
+  background:
+    radial-gradient(ellipse 100% 80% at 80% 0%, rgba(201,162,39,0.08), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 20% 0%, rgba(95,168,255,0.05), transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Texture grain */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='200' height='200' filter='url(%23n)' opacity='0.4'/></svg>");
+  opacity: 0.035;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.page {
+  position: relative;
+  z-index: 2;
+  max-width: 540px;
+  margin: 0 auto;
+  padding: env(safe-area-inset-top, 16px) 20px env(safe-area-inset-bottom, 32px);
+}
+
+/* ── MASTHEAD ───────────────────────────────────────────────────── */
+.masthead {
+  padding: 18px 0 28px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.brand .mark {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -1.5px;
+  color: var(--gold);
+  line-height: 1;
+}
+
+.brand .sub {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.menu-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  padding: 6px 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: border-color .2s, color .2s;
+}
+
+.menu-btn:hover, .menu-btn:active {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+/* ── DATELINE ───────────────────────────────────────────────────── */
+.dateline {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 0 12px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ── HERO REGIME ────────────────────────────────────────────────── */
+.regime-hero {
+  padding: 32px 0 36px;
+  border-bottom: 1px solid var(--border);
+}
+
+.regime-eyebrow {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.regime-name {
+  font-family: var(--serif);
+  font-size: clamp(48px, 14vw, 76px);
+  font-weight: 900;
+  letter-spacing: -3px;
+  line-height: 0.92;
+  color: var(--regime-color, var(--gold));
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.regime-phase {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 400;
+  color: var(--text-soft);
+  letter-spacing: -0.3px;
+  margin-bottom: 18px;
+}
+
+.regime-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px dashed var(--border);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.meta-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.meta-value {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.meta-value.warn  { color: var(--amber); }
+.meta-value.alert { color: var(--red); }
+.meta-value.ok    { color: var(--green); }
+
+/* ── SECTION SPACING ────────────────────────────────────────────── */
+section { padding: 32px 0; border-bottom: 1px solid var(--border); }
+section:last-of-type { border-bottom: none; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.section-note {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+/* ── SCORE ROWS ─────────────────────────────────────────────────── */
+.score-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.score-row {
+  position: relative;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.score-row:last-child { border-bottom: none; }
+
+.score-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.score-label {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.score-rank {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  min-width: 18px;
+}
+
+.score-name {
+  font-family: var(--serif);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+  color: var(--regime-color, var(--text));
+}
+
+.score-num {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--regime-color, var(--text));
+  letter-spacing: -0.5px;
+}
+
+.score-bar-wrap {
+  position: relative;
+  height: 4px;
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.score-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: var(--regime-color, var(--gold));
+  border-radius: 2px;
+  width: 0%;
+  transition: width 1.2s cubic-bezier(.2,.8,.2,1);
+}
+
+.score-bar-bg {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 100%;
+  background: var(--regime-color, var(--gold));
+  opacity: 0.1;
+  border-radius: 2px;
+}
+
+.score-foot {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.threshold-tag {
+  padding: 1px 6px;
+  border-radius: 2px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-size: 8px;
+}
+
+.threshold-tag.active {
+  background: rgba(34,197,94,0.12);
+  color: var(--green);
+}
+
+.threshold-tag.below {
+  background: rgba(107,107,133,0.15);
+  color: var(--muted);
+}
+
+/* ── STABILITY GAUGE ────────────────────────────────────────────── */
+.stability {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.stab-gauge {
+  flex: 1;
+  height: 6px;
+  background: var(--surface);
+  border-radius: 3px;
+  overflow: hidden;
+  position: relative;
+}
+
+.stab-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 1s ease;
+  width: 0%;
+}
+
+.stab-fill.stable    { background: var(--green); }
+.stab-fill.tension   { background: var(--amber); }
+.stab-fill.instable  { background: var(--red); }
+
+.stab-text {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.stab-text.stable    { color: var(--green); }
+.stab-text.tension   { color: var(--amber); }
+.stab-text.instable  { color: var(--red); }
+
+/* ── TRIGGER SCENARIOS ──────────────────────────────────────────── */
+.scenario {
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.scenario:last-child { border-bottom: none; }
+
+.scenario-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.scenario-name {
+  font-family: var(--serif);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.scenario-name.triggered { color: var(--red); }
+.scenario-name.warning   { color: var(--amber); }
+.scenario-name.normal    { color: var(--text); }
+
+.scenario-count {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-soft);
+}
+
+.scenario-status {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.scenario-status.triggered { color: var(--red); }
+.scenario-status.warning   { color: var(--amber); }
+
+.scenario-bar-wrap {
+  height: 3px;
+  background: var(--surface);
+  border-radius: 1.5px;
+  overflow: hidden;
+  margin-bottom: 8px;
+}
+
+.scenario-bar {
+  height: 100%;
+  border-radius: 1.5px;
+  transition: width 1s ease;
+}
+
+.scenario-bar.triggered { background: var(--red); }
+.scenario-bar.warning   { background: var(--amber); }
+.scenario-bar.normal    { background: var(--muted-2); }
+
+.scenario-triggers {
+  display: none;
+  padding-top: 8px;
+  margin-top: 6px;
+}
+
+.scenario.expanded .scenario-triggers {
+  display: block;
+}
+
+.scenario-toggle {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  cursor: pointer;
+  user-select: none;
+}
+
+.trigger-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 0;
+  font-family: var(--serif);
+  font-size: 13px;
+  color: var(--text-soft);
+}
+
+.trigger-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.trigger-dot.on  { background: var(--red); }
+.trigger-dot.off { background: var(--muted-2); }
+
+.trigger-name {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.trigger-val {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.trigger-val.on { color: var(--red); }
+
+/* ── HISTORY MINI ───────────────────────────────────────────────── */
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.hist-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 60px;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-family: var(--mono);
+  font-size: 10px;
+}
+
+.hist-row:last-child { border-bottom: none; }
+
+.hist-date {
+  color: var(--muted);
+  letter-spacing: 0.5px;
+}
+
+.hist-regime {
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.hist-margin {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+
+.hist-margin.tight   { color: var(--red); }
+.hist-margin.medium  { color: var(--amber); }
+.hist-margin.loose   { color: var(--green); }
+
+/* ── EMPTY/LOADING ──────────────────────────────────────────────── */
+.empty-state {
+  padding: 60px 20px;
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.spinner {
+  display: inline-block;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin .8s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.error-banner {
+  background: rgba(232,69,96,0.08);
+  border: 1px solid rgba(232,69,96,0.3);
+  padding: 12px 16px;
+  margin: 12px 0;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--red);
+  border-radius: 4px;
+}
+
+/* ── FOOTER ─────────────────────────────────────────────────────── */
+.colophon {
+  margin-top: 40px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.colophon a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
+.last-updated {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* ── REGIME COLORS ──────────────────────────────────────────────── */
+.c-debasement  { --regime-color: var(--gold); }
+.c-reflation   { --regime-color: var(--reflation); }
+.c-risk_on,
+.c-risk-on     { --regime-color: var(--risk-on); }
+.c-stagflation { --regime-color: var(--stagflat); }
+.c-deflation   { --regime-color: var(--deflation); }
+.c-transition  { --regime-color: var(--muted); }
+
+/* ── FADE-IN STAGGER ─────────────────────────────────────────────── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: rise .6s cubic-bezier(.2,.8,.2,1) both;
+}
+
+@keyframes rise {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-1 { animation-delay: .05s; }
+.fade-2 { animation-delay: .12s; }
+.fade-3 { animation-delay: .20s; }
+.fade-4 { animation-delay: .28s; }
+.fade-5 { animation-delay: .36s; }
+.fade-6 { animation-delay: .44s; }
+
+/* ── PULL-TO-REFRESH HINT ────────────────────────────────────────── */
+.refresh-hint {
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--muted-2);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 0;
+  opacity: 0;
+  transition: opacity .3s;
+}
+
+.refresh-hint.visible { opacity: 1; }
+
+</style>
+</head>
+<body>
+
+<div class="page" id="page">
+  <div class="empty-state" id="loading">
+    <div class="spinner"></div>
+    <p>Caricamento dati…</p>
+  </div>
+
+  <div id="content" style="display:none">
+
+    <header class="masthead fade-in fade-1">
+      <div class="brand">
+        <div class="mark">DREAM</div>
+        <div class="sub">Tracker · 04 · 26</div>
+      </div>
+      <button class="menu-btn" id="logoutBtn">Esci</button>
+    </header>
+
+    <div class="dateline fade-in fade-1">
+      <span id="dateline-month">—</span>
+      <span id="dateline-meta">—</span>
+    </div>
+
+    <!-- HERO -->
+    <div class="regime-hero fade-in fade-2" id="hero">
+      <div class="regime-eyebrow">Regime corrente</div>
+      <h1 class="regime-name" id="regimeName">—</h1>
+      <div class="regime-phase" id="regimePhase">&nbsp;</div>
+      <div class="regime-meta">
+        <div class="meta-item">
+          <div class="meta-label">Score</div>
+          <div class="meta-value" id="metaScore">—</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Margine</div>
+          <div class="meta-value" id="metaMargin">—</div>
+        </div>
+        <div class="meta-item">
+          <div class="meta-label">Mesi</div>
+          <div class="meta-value" id="metaMonths">—</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTENSITÀ -->
+    <section class="fade-in fade-3">
+      <div class="section-head">
+        <h2 class="section-title">Intensità di regime</h2>
+        <span class="section-note">Score 0–1.5+</span>
+      </div>
+      <div class="score-list" id="scoreList"></div>
+    </section>
+
+    <!-- STABILITÀ -->
+    <section class="fade-in fade-4">
+      <div class="section-head">
+        <h2 class="section-title">Stabilità</h2>
+        <span class="section-note">Margine vs 2°</span>
+      </div>
+      <div class="stability">
+        <div class="stab-gauge"><div class="stab-fill" id="stabFill"></div></div>
+        <div class="stab-text" id="stabText">—</div>
+      </div>
+    </section>
+
+    <!-- SEMAFORO TRIGGER -->
+    <section class="fade-in fade-5" id="triggerSection">
+      <div class="section-head">
+        <h2 class="section-title">Pressioni di switch</h2>
+        <span class="section-note">Tap per dettaglio</span>
+      </div>
+      <div id="scenarioList">
+        <div class="empty-state" style="padding:24px 0">
+          Dati trigger non disponibili.<br>
+          Genera <code>dream_dashboard_summary.json</code> con il backtest.
+        </div>
+      </div>
+    </section>
+
+    <!-- STORICO -->
+    <section class="fade-in fade-6">
+      <div class="section-head">
+        <h2 class="section-title">Storico 12 mesi</h2>
+        <span class="section-note">Margine</span>
+      </div>
+      <div class="history" id="historyList"></div>
+    </section>
+
+    <div class="colophon fade-in fade-6">
+      <em>DREAM Strategy v3.7</em><br>
+      curato da <a href="https://vitops45.substack.com" target="_blank" rel="noopener">@lopsvito</a> · Il Sole 24 Ore
+      <div class="last-updated" id="lastUpdated">Ultimo dato: —</div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   AUTH GUARD
+   ════════════════════════════════════════════════════════════════ */
+
+const TOKEN_KEY = 'dream-tracker-auth';
+
+function checkToken() {
+  try {
+    const raw = localStorage.getItem(TOKEN_KEY);
+    if (!raw) return false;
+    const {expiry} = JSON.parse(raw);
+    return Date.now() < expiry;
+  } catch { return false; }
+}
+
+if (!checkToken()) {
+  window.location.replace('login.html');
+}
+
+document.getElementById('logoutBtn').addEventListener('click', () => {
+  localStorage.removeItem(TOKEN_KEY);
+  window.location.replace('login.html');
+});
+
+/* ════════════════════════════════════════════════════════════════
+   CONFIG REGIMI
+   ════════════════════════════════════════════════════════════════ */
+
+const REGIMES = {
+  debasement:  { label: 'DEBASEMENT',  threshold: 0.28 },
+  reflation:   { label: 'REFLATION',   threshold: 0.28 },
+  risk_on:     { label: 'RISK-ON',     threshold: 0.28 },
+  stagflation: { label: 'STAGFLATION', threshold: 0.30 },
+  deflation:   { label: 'DEFLATION',   threshold: 0.28 },
+};
+
+const SCORE_COLS = ['debasement','stagflation','reflation','risk_on','deflation'];
+
+const MONTHS_IT = ['gen','feb','mar','apr','mag','giu',
+                   'lug','ago','set','ott','nov','dic'];
+
+/* ════════════════════════════════════════════════════════════════
+   FETCH DATA
+   ════════════════════════════════════════════════════════════════ */
+
+async function fetchCSV(url) {
+  const r = await fetch(url, {cache: 'no-cache'});
+  if (!r.ok) throw new Error(`Errore caricamento ${url}: ${r.status}`);
+  return r.text();
+}
+
+function parseCSV(text) {
+  const lines = text.trim().split('\n');
+  const headers = lines[0].split(',').map(h => h.trim());
+  return lines.slice(1).map(line => {
+    const cells = line.split(',');
+    const row = {};
+    headers.forEach((h, i) => row[h] = cells[i]?.trim() || '');
+    return row;
+  }).filter(r => r.date);
+}
+
+async function fetchJSON(url) {
+  try {
+    const r = await fetch(url, {cache: 'no-cache'});
+    if (!r.ok) return null;
+    return await r.json();
+  } catch { return null; }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   RENDER
+   ════════════════════════════════════════════════════════════════ */
+
+function formatDate(iso) {
+  // iso = '2026-04-30' → 'Apr 2026'
+  if (!iso || iso.length < 7) return '—';
+  const [y, m] = iso.split('-');
+  const mn = parseInt(m, 10) - 1;
+  if (mn < 0 || mn > 11) return iso.slice(0, 7);
+  const monthLabel = MONTHS_IT[mn].toUpperCase();
+  return `${monthLabel} ${y}`;
+}
+
+function render(rows, summary) {
+  const last = rows[rows.length - 1];
+  const dateStr = last.date.slice(0, 10);
+
+  // Score correnti
+  const scores = {};
+  SCORE_COLS.forEach(c => {
+    const v = parseFloat(last[c]);
+    scores[c] = isNaN(v) ? 0 : v;
+  });
+
+  const sorted = Object.entries(scores).sort((a,b) => b[1] - a[1]);
+  const winner = sorted[0];
+  const second = sorted[1];
+  const margin = winner[1] - second[1];
+
+  const regimeKey = (last.regime || winner[0] || 'debasement').toLowerCase();
+  const regimeCfg = REGIMES[regimeKey] || REGIMES.debasement;
+  const phaseKey  = (last.phase || last.debasement_phase || '').toLowerCase().trim();
+
+  // ── HERO ────────────────────────────────
+  const hero = document.getElementById('hero');
+  hero.classList.add('c-' + regimeKey);
+
+  document.getElementById('regimeName').textContent = regimeCfg.label;
+  document.getElementById('regimePhase').textContent =
+    phaseKey ? phaseKey : '\u00a0';
+
+  document.getElementById('metaScore').textContent = winner[1].toFixed(3);
+  document.getElementById('metaMargin').textContent = margin.toFixed(3);
+  document.getElementById('metaMonths').textContent =
+    summary?.months_in_regime ?? '—';
+
+  // Colora margine
+  const marginEl = document.getElementById('metaMargin');
+  marginEl.className = 'meta-value ' +
+    (margin > 0.30 ? 'ok' : margin > 0.10 ? 'warn' : 'alert');
+
+  // ── DATELINE ───────────────────────────
+  document.getElementById('dateline-month').textContent =
+    formatDate(dateStr);
+  document.getElementById('dateline-meta').textContent =
+    summary?.tradingview_action ?
+      (summary.tradingview_action.includes('NESSUNA') ? '✓ Pine aggiornato' : '⚠ Pine da aggiornare')
+      : '—';
+
+  // ── INTENSITÀ ──────────────────────────
+  const list = document.getElementById('scoreList');
+  list.innerHTML = '';
+  const maxScore = sorted[0][1] || 1;
+
+  sorted.forEach(([r, s], idx) => {
+    const cfg = REGIMES[r] || {label: r.toUpperCase(), threshold: 0.28};
+    const above = s >= cfg.threshold;
+    const pct   = (s / maxScore) * 100;
+
+    const div = document.createElement('div');
+    div.className = 'score-row c-' + r;
+    div.innerHTML = `
+      <div class="score-top">
+        <div class="score-label">
+          <span class="score-rank">${String(idx+1).padStart(2,'0')}</span>
+          <span class="score-name">${cfg.label}</span>
+        </div>
+        <span class="score-num">${s.toFixed(3)}</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar-bg"></div>
+        <div class="score-bar"></div>
+      </div>
+      <div class="score-foot">
+        <span>soglia ${cfg.threshold.toFixed(2)}</span>
+        <span class="threshold-tag ${above ? 'active' : 'below'}">
+          ${above ? '✓ attivo' : 'sotto soglia'}
+        </span>
+      </div>
+    `;
+    list.appendChild(div);
+    // Animazione bar
+    requestAnimationFrame(() => {
+      div.querySelector('.score-bar').style.width = pct + '%';
+    });
+  });
+
+  // ── STABILITÀ ──────────────────────────
+  const stabFill = document.getElementById('stabFill');
+  const stabText = document.getElementById('stabText');
+  let stabClass, stabLabel;
+  if (margin > 0.30)      { stabClass = 'stable';   stabLabel = 'Stabile · margine solido'; }
+  else if (margin > 0.10) { stabClass = 'tension';  stabLabel = 'In tensione · possibile switch'; }
+  else                    { stabClass = 'instable'; stabLabel = 'Instabile · switch imminente'; }
+
+  stabFill.className = 'stab-fill ' + stabClass;
+  stabText.className = 'stab-text ' + stabClass;
+  stabText.textContent = stabLabel;
+  setTimeout(() => {
+    stabFill.style.width = Math.min(margin / 0.5 * 100, 100) + '%';
+  }, 100);
+
+  // ── SCENARI TRIGGER (se summary disponibile) ──
+  if (summary && summary.scenarios) {
+    renderScenarios(summary.scenarios);
+  }
+
+  // ── STORICO ────────────────────────────
+  const histList = document.getElementById('historyList');
+  const last12 = rows.slice(-12).reverse();
+  histList.innerHTML = '';
+
+  last12.forEach(row => {
+    const sc = {};
+    SCORE_COLS.forEach(c => { sc[c] = parseFloat(row[c]) || 0; });
+    const sortedSc = Object.entries(sc).sort((a,b) => b[1] - a[1]);
+    const mrg = sortedSc[0][1] - sortedSc[1][1];
+
+    const r = (row.regime || sortedSc[0][0] || '').toLowerCase();
+    const cfg = REGIMES[r] || {label: r.toUpperCase()};
+
+    const margClass = mrg > 0.30 ? 'loose' : mrg > 0.10 ? 'medium' : 'tight';
+
+    const tr = document.createElement('div');
+    tr.className = 'hist-row';
+    tr.innerHTML = `
+      <span class="hist-date">${formatDate(row.date.slice(0,10))}</span>
+      <span class="hist-regime c-${r}" style="color:var(--regime-color)">${cfg.label}</span>
+      <span class="hist-margin ${margClass}">${mrg.toFixed(2)}</span>
+    `;
+    histList.appendChild(tr);
+  });
+
+  // ── COLOPHON ─────────────────────────
+  document.getElementById('lastUpdated').textContent =
+    `Ultimo dato: ${dateStr}`;
+
+  // Mostra contenuto
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('content').style.display = 'block';
+}
+
+function renderScenarios(scenarios) {
+  const container = document.getElementById('scenarioList');
+  container.innerHTML = '';
+
+  // Ordina per "rischio" (ratio attivi/soglia)
+  const sortedScens = scenarios.slice().sort((a, b) =>
+    (b.n / Math.max(b.threshold, 1)) - (a.n / Math.max(a.threshold, 1))
+  );
+
+  sortedScens.forEach(sc => {
+    const triggered = sc.n >= sc.threshold;
+    const warning   = sc.n === sc.threshold - 1;
+    const stateClass = triggered ? 'triggered' : warning ? 'warning' : 'normal';
+    const stateLabel = triggered ? 'Trigger raggiunto' :
+                       warning   ? 'Attenzione · −1 condizione' :
+                                   'Monitoraggio';
+
+    const pct = (sc.n / Math.max(sc.total, 1)) * 100;
+
+    const div = document.createElement('div');
+    div.className = 'scenario';
+    const cleanName = sc.name.replace(/^→\s*/, '');
+    div.innerHTML = `
+      <div class="scenario-head">
+        <span class="scenario-name ${stateClass}">${cleanName}</span>
+        <span class="scenario-count">${sc.n}/${sc.total}</span>
+      </div>
+      <div class="scenario-status ${stateClass}">${stateLabel}</div>
+      <div class="scenario-bar-wrap">
+        <div class="scenario-bar ${stateClass}" style="width:${pct}%"></div>
+      </div>
+      <div class="scenario-toggle">▾ tap per dettaglio</div>
+      <div class="scenario-triggers">
+        ${(sc.triggers || []).map(t => `
+          <div class="trigger-item">
+            <span class="trigger-dot ${t.active ? 'on' : 'off'}"></span>
+            <span class="trigger-name">${t.name}</span>
+            <span class="trigger-val ${t.active ? 'on' : ''}">${formatTrigVal(t)}</span>
+          </div>
+        `).join('')}
+      </div>
+    `;
+    div.addEventListener('click', () => div.classList.toggle('expanded'));
+    container.appendChild(div);
+  });
+}
+
+function formatTrigVal(t) {
+  if (t.val === null || t.val === undefined) return 'N/D';
+  if (t.direction === 'binary') return t.active ? '✓' : '✗';
+  return Number(t.val).toFixed(2);
+}
+
+/* ════════════════════════════════════════════════════════════════
+   BOOT
+   ════════════════════════════════════════════════════════════════ */
+
+async function boot() {
+  try {
+    const csvText = await fetchCSV('data/dream_scores_full.csv');
+    const rows = parseCSV(csvText);
+
+    if (rows.length === 0) {
+      throw new Error('CSV vuoto');
+    }
+
+    // Summary opzionale (per scenari + tradingview action + months)
+    const summary = await fetchJSON('data/dream_dashboard_summary.json');
+
+    render(rows, summary);
+  } catch (err) {
+    document.getElementById('loading').innerHTML = `
+      <div class="error-banner">
+        Errore caricamento dati:<br>${err.message}
+      </div>
+      <p style="margin-top:12px;font-family:var(--mono);font-size:10px">
+        Verifica che <code>data/dream_scores_full.csv</code> sia disponibile.
+      </p>
+    `;
+  }
+}
+
+// Service worker
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+boot();
+</script>
+
+</body>
+</html>
