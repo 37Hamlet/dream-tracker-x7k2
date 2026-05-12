@@ -159,7 +159,7 @@ date,regime,risk_on,deflation,reflation,stagflation,debasement,margin,winner
 2023-02-28,debasement,0.042,0.009,0.423,0.435,0.725,0.29,debasement
 2023-03-31,debasement,0.054,0.017,0.44,0.552,0.911,0.359,debasement
 2023-04-30,debasement,0.039,0.009,0.377,0.518,0.944,0.426,debasement
-2023-05-31,debasement,0.055,0.013,0.29,0.547,1.024,0.477,debasement
+2023-05-31,debasement,0.07,0.009,0.335,0.402,1.024,0.622,debasement
 2023-06-30,stagflation,0.115,0.009,0.268,0.435,0.401,0.034,stagflation
 2023-07-31,risk_on,0.505,0.009,0.46,0.052,0.401,0.045,risk_on
 2023-08-31,debasement,0.405,0.013,0.677,0.052,0.729,0.052,debasement
@@ -195,3 +195,4 @@ date,regime,risk_on,deflation,reflation,stagflation,debasement,margin,winner
 2026-02-28,debasement,0.363,0.009,0.898,0.093,1.344,0.446,debasement
 2026-03-31,debasement,0.297,0.009,0.466,0.239,1.131,0.665,debasement
 2026-04-30,debasement,0.333,0.004,0.962,0.205,1.256,0.294,debasement
+2026-05-31,debasement,0.393,0.004,0.839,0.205,1.289,0.45,debasement
